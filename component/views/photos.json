@@ -1,0 +1,85 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.photos.name",
+  "accessibility": "@l10n:ui.photos.accessibility",
+  "emptyState": "@l10n:ui.photos.empty",
+  "errorState": "@l10n:ui.photos.error",
+  "state": {
+    "from": "", "to": "", "offset": 0, "id": "", "version": "", "albumName": "", "filename": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "pick", "name": "@l10n:ui.photos.pick", "operation": "pick",
+      "input": {"source": "photos"}
+    },
+    {
+      "id": "file", "name": "@l10n:ui.photos.file", "operation": "pick",
+      "input": {"source": "file"}
+    },
+    {
+      "id": "list", "name": "@l10n:ui.photos.list", "operation": "list",
+      "input": {"from": "$state.from", "to": "$state.to", "offset": "$state.offset"}
+    },
+    {
+      "id": "preview", "name": "@l10n:ui.photos.preview", "operation": "get",
+      "input": {"id": "$state.id", "version": "$state.version", "mode": "preview"}
+    },
+    {
+      "id": "classify", "name": "@l10n:ui.photos.classify", "operation": "get",
+      "input": {"id": "$state.id", "version": "$state.version", "mode": "classify"}
+    },
+    {
+      "id": "import", "name": "@l10n:ui.photos.import", "operation": "import",
+      "input": {"id": "$state.id", "version": "$state.version"}
+    },
+    {
+      "id": "createalbum", "name": "@l10n:ui.photos.createalbum", "operation": "createalbum",
+      "input": {"name": "$state.albumName"}
+    },
+    {
+      "id": "addtoalbum", "name": "@l10n:ui.photos.addtoalbum", "operation": "addtoalbum",
+      "input": {"id": "$state.id", "version": "$state.version"}
+    },
+    {
+      "id": "removefromalbum", "name": "@l10n:ui.photos.removefromalbum", "operation": "removefromalbum",
+      "input": {"id": "$state.id", "version": "$state.version"}
+    },
+    {
+      "id": "export", "name": "@l10n:ui.photos.export", "operation": "export",
+      "input": {"id": "$state.id", "version": "$state.version", "name": "$state.filename"}
+    }
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.photos.name"},
+    {"type": "text", "text": "@l10n:ui.photos.pickHint"},
+    {"type": "button", "title": "@l10n:ui.photos.pick", "action": "pick"},
+    {"type": "button", "title": "@l10n:ui.photos.file", "action": "file"},
+    {
+      "type": "form", "children": [
+        {"type": "text", "text": "@l10n:ui.photos.albumHint"},
+        {"type": "date", "id": "from", "title": "@l10n:ui.photos.from", "required": true},
+        {"type": "date", "id": "to", "title": "@l10n:ui.photos.to", "required": true},
+        {"type": "button", "title": "@l10n:ui.photos.list", "action": "list"},
+        {
+          "type": "result", "action": "list", "itemsKey": "items", "fields": ["date","width","height","status"],
+          "columns": {
+            "date": {"label": "@l10n:ui.photos.date", "format": "dateTime", "timeZone": "UTC"},
+            "width": {"label": "@l10n:ui.photos.width"},
+            "height": {"label": "@l10n:ui.photos.height"},
+            "status": {"label": "@l10n:ui.photos.status"}
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet", "title": "@l10n:ui.photos.createalbum", "children": [
+        {"type": "binding", "title": "@l10n:connector.photos.name"},
+        {"type": "text", "text": "@l10n:ui.photos.createHint"},
+        {"type": "input", "id": "albumName", "title": "@l10n:ui.photos.albumName", "required": true},
+        {"type": "button", "title": "@l10n:ui.photos.createalbum", "action": "createalbum"},
+        {"type": "result", "action": "createalbum", "fields": ["status"], "columns": {"status": {"label": "@l10n:ui.photos.status"}}}
+      ]
+    }
+  ]
+}

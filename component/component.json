@@ -8,5 +8,8 @@
   "license": "MIT",
   "connectors": [
     { "id": "photos", "name": "Mac Photos", "entry": "connector/photos.json" }
+  ],
+  "views": [
+    { "id": "photos", "name": "Photos", "entry": "views/photos.json", "requires": ["connector:photos"] }
   ]
 }
