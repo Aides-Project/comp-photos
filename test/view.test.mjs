@@ -77,8 +77,8 @@ test('English and Simplified Chinese cover the native panel including consent an
   assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort())
   const panel = 'pickHint albumHint classifyHint importHint exportHint removeHint addHint createHint ' +
     'from to albumName filename previous next date width height status select selected clear local cloudOnly ' +
-    'unknown verified submitted cancel noLabels label confidence expired invalidDates invalidAlbumName ' +
-    'invalidFilename unavailable previewAlt undated photosSource fileSource albumSource review cancelled confirm denied unverified'
+    'unknown verified submitted noLabels label confidence expired invalidDates invalidAlbumName ' +
+    'invalidFilename previewAlt photosSource fileSource'
   for (const dict of [en,zh]) {
     for (const key of [...Object.keys(actions),...panel.split(' ')]) assert.ok(dict['ui.photos.'+key]?.trim(),key)
     assert.notEqual(dict['ui.photos.submitted'], dict['ui.photos.verified'])

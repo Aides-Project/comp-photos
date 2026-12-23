@@ -42,7 +42,6 @@
   "ui.photos.unknown": "Availability unknown",
   "ui.photos.verified": "Verified on the selected Mac. Cloud sync is unconfirmed.",
   "ui.photos.submitted": "Submitted to Photos. Add-only access cannot verify the copy or cloud sync.",
-  "ui.photos.cancel": "Cancel",
   "ui.photos.noLabels": "No matching labels.",
   "ui.photos.label": "Suggested label",
   "ui.photos.confidence": "Confidence",
@@ -50,15 +49,7 @@
   "ui.photos.invalidDates": "Choose a start and end date in order, covering at most 366 days.",
   "ui.photos.invalidAlbumName": "Enter an album name of up to 96 UTF-8 bytes without spaces at either end.",
   "ui.photos.invalidFilename": "Enter a new .jpg filename of up to 96 UTF-8 bytes, without a path.",
-  "ui.photos.unavailable": "Check that the selected Mac is online and unlocked, then review access.",
   "ui.photos.previewAlt": "Preview of the selected photo",
-  "ui.photos.undated": "Date unavailable",
   "ui.photos.photosSource": "Photos picker",
-  "ui.photos.fileSource": "Local image",
-  "ui.photos.albumSource": "Selected album",
-  "ui.photos.review": "Review your selection",
-  "ui.photos.cancelled": "Selection cancelled.",
-  "ui.photos.confirm": "Confirm",
-  "ui.photos.denied": "Review the allowed actions and Photos access on the selected Mac.",
-  "ui.photos.unverified": "Result unknown. Check the destination before trying again."
+  "ui.photos.fileSource": "Local image"
 }
