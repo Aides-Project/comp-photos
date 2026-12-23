@@ -1,0 +1,236 @@
+{
+  "resources": [{"id":"apple","type":"resource"}],
+  "operations": [
+    {
+      "id": "pick",
+      "name": "Choose one photo or image file",
+      "description": "Open a single-item picker on the chosen Mac. A photo may need an iCloud download. A file must already be local.",
+      "input": {
+        "type": "object",
+        "properties": {"source":{"type":"string","enum":["photos","file"]}},
+        "required": ["source"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","format":"uuid"},
+          "version": {"type":"string","format":"uuid"},
+          "vision": {"type":"boolean"},
+          "source": {"type":"string","enum":["photos","file"]},
+          "width": {"type":"integer","minimum":1,"maximum":2147483647},
+          "height": {"type":"integer","minimum":1,"maximum":2147483647},
+          "status": {"type":"string","enum":["local","unknown","cloudOnly"]},
+          "date": {"type":"string","format":"date-time"}
+        },
+        "required": ["id","version","vision","source","width","height","status"],
+        "additionalProperties": false
+      },
+      "effects": ["read","execute"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"execute"}
+    },
+    {
+      "id": "list",
+      "name": "Browse the selected album",
+      "description": "Read up to 20 photos in an inclusive UTC date range of up to 366 days. Start at offset 0. No previews or downloads.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "from": {"type":"string","format":"date"},
+          "to": {"type":"string","format":"date"},
+          "offset": {"type":"integer","minimum":0,"maximum":100000}
+        },
+        "required": ["from","to","offset"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type":"string","format":"uuid"},
+                "version": {"type":"string","format":"uuid"},
+                "vision": {"type":"boolean"},
+                "source": {"type":"string","enum":["album"]},
+                "width": {"type":"integer","minimum":1,"maximum":2147483647},
+                "height": {"type":"integer","minimum":1,"maximum":2147483647},
+                "status": {"type":"string","enum":["local","unknown","cloudOnly"]},
+                "date": {"type":"string","format":"date-time"}
+              },
+              "required": ["id","version","vision","source","width","height","status"],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "more": {"type":"boolean"},
+          "offset": {"type":"integer","minimum":0,"maximum":100020}
+        },
+        "required": ["items","more","offset"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"read"}
+    },
+    {
+      "id": "get",
+      "name": "Preview or classify the selection",
+      "description": "Request one JPEG preview or, with separate consent, on-device Vision labels for one photo. Download cloud-only photos in Photos first.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","format":"uuid"},
+          "version": {"type":"string","format":"uuid"},
+          "mode": {"type":"string","enum":["preview","classify"]}
+        },
+        "required": ["id","version","mode"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","format":"uuid"},
+          "version": {"type":"string","format":"uuid"},
+          "vision": {"type":"boolean"},
+          "source": {"type":"string","enum":["photos","file","album"]},
+          "width": {"type":"integer","minimum":1,"maximum":2147483647},
+          "height": {"type":"integer","minimum":1,"maximum":2147483647},
+          "status": {"type":"string","enum":["local","unknown","cloudOnly"]},
+          "date": {"type":"string","format":"date-time"},
+          "preview": {"type":"string","minLength":1,"maxLength":262144},
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"label":{"type":"string","minLength":1,"maxLength":96},"confidence":{"type":"number","minimum":0,"maximum":1}},
+              "required": ["label","confidence"],
+              "additionalProperties": false
+            },
+            "maxItems": 5
+          }
+        },
+        "required": ["id","version","vision","source","width","height","status"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"read"}
+    },
+    {
+      "id": "import",
+      "name": "Import a JPEG copy into Photos",
+      "description": "Add the picked still as a new JPEG without original metadata. This can create a duplicate and sync via iCloud. Add-only access cannot verify the new photo.",
+      "input": {
+        "type": "object",
+        "properties": {"id":{"type":"string","format":"uuid"},"version":{"type":"string","format":"uuid"}},
+        "required": ["id","version"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"status":{"type":"string","enum":["submitted"]}},
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "effects": ["create","outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"create"}
+    },
+    {
+      "id": "createalbum",
+      "name": "Create an empty album",
+      "description": "Create an ordinary album. Choose it separately to grant access. This change may sync via iCloud.",
+      "input": {
+        "type": "object",
+        "properties": {"name":{"type":"string","minLength":1,"maxLength":96}},
+        "required": ["name"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "effects": ["create","outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"create"}
+    },
+    {
+      "id": "addtoalbum",
+      "name": "Add a photo to another album",
+      "description": "Add the selected photo to the approved destination album, keeping the original membership. This change may sync via iCloud.",
+      "input": {
+        "type": "object",
+        "properties": {"id":{"type":"string","format":"uuid"},"version":{"type":"string","format":"uuid"}},
+        "required": ["id","version"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "effects": ["update","outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"update"}
+    },
+    {
+      "id": "removefromalbum",
+      "name": "Remove a photo from this album",
+      "description": "Remove only the selected membership. The photo stays in the library. This change may sync via iCloud.",
+      "input": {
+        "type": "object",
+        "properties": {"id":{"type":"string","format":"uuid"},"version":{"type":"string","format":"uuid"}},
+        "required": ["id","version"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "effects": ["update","outbound"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"update"}
+    },
+    {
+      "id": "export",
+      "name": "Save a JPEG copy",
+      "description": "Create a new .jpg file without original metadata in the selected folder. The image may be resized. Never overwrite or automatically share it.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type":"string","format":"uuid"},
+          "version": {"type":"string","format":"uuid"},
+          "name": {"type":"string","minLength":5,"maxLength":96}
+        },
+        "required": ["id","version","name"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "effects": ["read","create"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.photos"},"action":"create"}
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "photos",
+  "name": "Photos",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.1",
+  "description": "Choose a photo on a Mac, browse one album by date, classify a selection locally or save a JPEG copy.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "connectors": [
+    { "id": "photos", "name": "Mac Photos", "entry": "connector/photos.json" }
   ]
 }
