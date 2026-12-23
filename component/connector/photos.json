@@ -20,8 +20,7 @@
           "source": {"type":"string","enum":["photos","file"]},
           "width": {"type":"integer","minimum":1,"maximum":2147483647},
           "height": {"type":"integer","minimum":1,"maximum":2147483647},
-          "status": {"type":"string","enum":["local","unknown","cloudOnly"]},
-          "date": {"type":"string","format":"date-time"}
+          "status": {"type":"string","enum":["local"]}
         },
         "required": ["id","version","vision","source","width","height","status"],
         "additionalProperties": false
@@ -59,10 +58,10 @@
                 "source": {"type":"string","enum":["album"]},
                 "width": {"type":"integer","minimum":1,"maximum":2147483647},
                 "height": {"type":"integer","minimum":1,"maximum":2147483647},
-                "status": {"type":"string","enum":["local","unknown","cloudOnly"]},
+                "status": {"type":"string","enum":["unknown"]},
                 "date": {"type":"string","format":"date-time"}
               },
-              "required": ["id","version","vision","source","width","height","status"],
+              "required": ["id","version","vision","source","width","height","status","date"],
               "additionalProperties": false
             },
             "maxItems": 20
@@ -101,7 +100,7 @@
           "source": {"type":"string","enum":["photos","file","album"]},
           "width": {"type":"integer","minimum":1,"maximum":2147483647},
           "height": {"type":"integer","minimum":1,"maximum":2147483647},
-          "status": {"type":"string","enum":["local","unknown","cloudOnly"]},
+          "status": {"type":"string","enum":["local","cloudOnly"]},
           "date": {"type":"string","format":"date-time"},
           "preview": {"type":"string","minLength":1,"maxLength":262144},
           "labels": {
@@ -157,7 +156,7 @@
       "output": {
         "type": "object",
         "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
-        "required": ["status"],
+        "required": ["status","name"],
         "additionalProperties": false
       },
       "effects": ["create","outbound"],
@@ -177,7 +176,7 @@
       },
       "output": {
         "type": "object",
-        "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
+        "properties": {"status":{"type":"string","enum":["verified"]}},
         "required": ["status"],
         "additionalProperties": false
       },
@@ -198,7 +197,7 @@
       },
       "output": {
         "type": "object",
-        "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
+        "properties": {"status":{"type":"string","enum":["verified"]}},
         "required": ["status"],
         "additionalProperties": false
       },
@@ -224,7 +223,7 @@
       "output": {
         "type": "object",
         "properties": {"status":{"type":"string","enum":["verified"]},"name":{"type":"string","minLength":1,"maxLength":96}},
-        "required": ["status"],
+        "required": ["status","name"],
         "additionalProperties": false
       },
       "effects": ["read","create"],

@@ -39,7 +39,7 @@ test('Metadata stays minimal and only explicit reads can return a preview or loc
   assert.equal(page.items.additionalProperties, false)
   assert.deepEqual(page.items.properties.source.enum, ['album'])
   assert.deepEqual(Object.keys(page.items.properties).sort(), item)
-  assert.deepEqual(Object.keys(operations.pick.output.properties).sort(), item)
+  assert.deepEqual(Object.keys(operations.pick.output.properties).sort(), item.filter(key => key !== 'date'))
   assert.deepEqual(operations.pick.input.properties.source.enum, ['photos', 'file'])
   const get = operations.get
   assert.deepEqual(Object.keys(get.output.properties).sort(), [...item, 'labels', 'preview'].sort())
