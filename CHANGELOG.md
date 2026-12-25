@@ -1,11 +1,10 @@
 # Changelog
 
-## Unreleased
-
-Planned version 1.0.0.
+## 1.0.0
 
 ### Added
 
-- Provide an English and Simplified Chinese native View with separate preview, classification and export actions. Explain how to transfer a selected copy to Keynote.
-- Add eight user-initiated Photos operations for choosing and browsing still images, local Vision classification, album management and JPEG copies stripped of original metadata.
-- Require Apple host v1 on both the client and the workspace host.
+- Choose a single still image without opening the rest of the library, or browse one authorized album by date.
+- Preview an image or request suggested labels from Apple Vision on the selected Mac. Both actions are available in English and Simplified Chinese.
+- Create albums, add photos to another album or remove them from the current one without deleting the originals. Library changes may sync through iCloud.
+- Import or save a JPEG copy without the original metadata. Saving to a folder requires separate access and a new filename.

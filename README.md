@@ -14,10 +14,8 @@ Photos helps you find a still image on a selected Mac and prepare a JPEG copy fo
 
 ## Getting started
 
-Photos is awaiting its first signed catalog listing. These steps are for an isolated development workspace with the component already installed.
-
-1. Add Photos to an Area. Under **Mac Photos**, select the test Mac and allow the picker and preview actions.
-2. Click **Choose from Photos** or **Choose a local image**. Select a single test still in the picker on that Mac.
+1. After installing Photos, add it to an Area. Under **Mac Photos**, select a Mac and allow the picker and preview actions.
+2. Click **Choose from Photos** or **Choose a local image**. Select a single still in the picker on that Mac.
 3. Click **Preview**. Choosing another image replaces the selection.
 
 Selections expire within five minutes. If you cancel the picker, lose the connection or change permissions, check the Mac and select again. For an oversized image, try a smaller local still. After an interrupted change, check Photos or the destination folder before retrying.
@@ -26,7 +24,7 @@ Selections expire within five minutes. If you cancel the picker, lose the connec
 
 ### Find a photo from February
 
-With access to a test album, set **From (UTC)** to February 1, 2026 and **To (UTC)** to February 28, 2026. Click **Browse album**, select a row and click **Preview**. For a photo stored only in iCloud, download it in Photos on the selected Mac first.
+Select an authorized album. Set **From (UTC)** to February 1, 2026 and **To (UTC)** to February 28, 2026. Click **Browse album**, select a row and click **Preview**. For a photo stored only in iCloud, download it in Photos on the selected Mac first.
 
 ### Use a photo in Keynote
 
