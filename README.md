@@ -1,32 +1,54 @@
 # Photos
 
-This Aides component uses the selected Mac to choose a single still or browse a specific album by date. The host handles system access, user approval and file selection. It requires Aides 0.8.1 or later and Apple host v1 on both client and server. There are no background reads, scripts or agent actions.
+## Overview
 
-## Choose the smallest scope
+Photos helps you find a still image on a selected Mac and prepare a JPEG copy for a document or presentation. You can choose one image without granting access to the rest of your library. All actions start in the Photos View. There are no background reads, scripts or agent actions.
 
-Add Photos to an Area, select a Mac, then choose only the actions you need. The system picker and any required permissions appear on that Mac. Opening the View or changing the component language issues no request.
+## Features
 
-| Goal | Choose these actions | What to expect |
-|---|---|---|
-| Choose a single still | `pick` | Start with **Choose from Photos** or choose a local image file. The system picker may download your choice from iCloud. You can use this flow without granting library access. |
-| Browse by date | `list` | Choose one ordinary album and a UTC date range of up to 366 days. Each page returns up to 20 items. Select a row to work with that photo. |
-| Preview or classify | `get` plus `pick` or `list` | Request a small JPEG preview. Enable local Vision classification separately when granting access. Suggested labels may be inaccurate. There is no cloud model fallback. |
-| Import a picked image | `pick`, `import` | Adds a new JPEG copy. Picking an existing photo can produce a duplicate. Add-only access reports submission without reading back the new item. |
-| Create an empty album | `createalbum` | Select the new album separately before browsing it. |
-| Organize the selected album | `list` with `addtoalbum` or `removefromalbum` | Add the selected photo to a separately approved album, or remove it from the source album. Both actions keep the photo in the library. |
-| Export one image | `export` plus `pick` or `list` | Select an output folder and enter a fresh filename ending in .jpg. Existing files cannot be replaced. |
+- Choose one still from Apple Photos or a local image file.
+- Browse one ordinary album by date. Both UTC dates count toward the 366-day limit. Each page lists up to 20 photos without fetching previews.
+- Request a small JPEG preview or ask Apple Vision to suggest up to five labels on the selected Mac. Labels can be inaccurate. There is no cloud model fallback.
+- Create an empty album, add a photo to another album or remove it from the current album. Removing it from an album keeps it in the library.
+- Import a JPEG copy into Photos or save one to a folder. Copies may be resized and omit original metadata such as location.
 
-Album operations require Photos access. Library changes may sync via iCloud. Local verification never proves cloud sync. Import and export create a still JPEG, resized when necessary, with original metadata such as location removed. Visible content may still be sensitive. Protect the destination folder, especially if it syncs or is shared.
+## Getting started
+
+Photos is awaiting its first signed catalog listing. These steps are for an isolated development workspace with the component already installed.
+
+1. Add Photos to an Area. Under **Mac Photos**, select the test Mac and allow the picker and preview actions.
+2. Click **Choose from Photos** or **Choose a local image**. Select a single test still in the picker on that Mac.
+3. Click **Preview**. Choosing another image replaces the selection.
+
+Selections expire within five minutes. If you cancel the picker, lose the connection or change permissions, check the Mac and select again. For an oversized image, try a smaller local still. After an interrupted change, check Photos or the destination folder before retrying.
+
+## Examples
+
+### Find a photo from February
+
+With access to a test album, set **From (UTC)** to February 1, 2026 and **To (UTC)** to February 28, 2026. Click **Browse album**, select a row and click **Preview**. For a photo stored only in iCloud, download it in Photos on the selected Mac first.
 
 ### Use a photo in Keynote
 
-1. Choose one photo. Preview it if permitted, then save a JPEG copy to an approved folder.
+1. Choose one photo. Preview it if permitted, then select an approved output folder, enter a new name such as `Slide.jpg` and click **Save JPEG copy**.
 2. In Presentations, authorize Keynote separately and select only that JPEG, your trusted presentation and an output folder. Inspect the destination slide, enter the position and size, and approve inserting the image into a new presentation copy.
 3. Open the saved copy and check the slide. Cancelling either step stops the handoff. Revoking Photos access cannot erase a copy you already saved. The destination never receives the album grant.
 
-### Recovery
+## Requirements
 
-Selections expire within five minutes. If the picker is cancelled, the device disconnects or access changes, check the Mac and select again. For cloud-only items, download in Photos first. If the image exceeds the host limit, use a smaller local still. Check Photos or the destination folder after an interrupted change before issuing a new request.
+Use Aides 0.8.1 or later with Apple host v1 on both client and server. You need access to the selected Mac for system prompts. Local files must already be on that Mac. The Photos picker may need an internet connection to download a photo from iCloud. The Keynote example also requires Keynote and the Presentations component.
+
+## Permissions
+
+Allow only the actions you need. Opening the View or changing its language issues no request. The host handles approvals and system permissions on the selected Mac.
+
+- **Choose** (`pick`) opens a single-item picker without requiring library access. **Browse** (`list`) needs Photos access to the selected album.
+- **Preview or classify** (`get`) requires a selection from `pick` or `list`. Enable local Vision classification separately to use **Classify on Mac**.
+- **Import** (`pick` and `import`) adds a new JPEG and can create duplicates. With add-only access, the host reports submission without reading back the new item.
+- **Manage albums** requires Photos access. Select an album separately after creating it with `createalbum`. For a photo selected through `list`, `addtoalbum` needs a separately approved destination and keeps the original membership. `removefromalbum` affects only the source album.
+- **Export** (`export` with `pick` or `list`) needs an approved folder and a fresh filename ending in `.jpg`. Existing files cannot be replaced.
+
+Library changes may sync through iCloud. Local verification cannot confirm cloud sync. Visible content may still be sensitive, so check who has access to the destination folder, especially if it syncs or is shared.
 
 ## Development
 
@@ -56,3 +78,11 @@ node .aides-tools/cli/isolated.mts dist/photos-1.0.0.zip
 ~~~
 
 On a separate test Mac with synthetic stills, try picker cancellation, disabled Vision access, album paging, an iCloud placeholder and a revoked grant. Check that the page clears the old preview. Verify the JPEG has no original GPS tags. Cancel the destination operation, then explicitly select the exported JPEG in Presentations to test a fresh handoff. Never use a personal library for testing.
+
+## Contributing
+
+Follow the [development checklist](AGENTS.md) and [contribution guide](CONTRIBUTING.md). Use synthetic fixtures and document any permission or compatibility changes in the [changelog](CHANGELOG.md). Before tagging a release, move its notes from Unreleased to the matching version heading.
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notice in copies.
