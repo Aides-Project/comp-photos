@@ -51,7 +51,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。当前开发版需要支持 `chatSummary:1` 的工具。在两条工作流都固定到已审核的兼容版本前，将兼容的本地工具放在 `.aides-tools`，跳过前两条命令。在仓库根目录执行以下命令。
+使用 Node.js 24.12 或更高版本。当前开发版需要支持 `chatSummary:1` 的工具。以下命令会检出工作流指定的工具版本。在仓库根目录执行以下命令。
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

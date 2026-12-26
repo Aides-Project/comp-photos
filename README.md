@@ -51,7 +51,7 @@ Library changes may sync through iCloud. Local verification cannot confirm cloud
 
 ## Development
 
-Use Node.js 24.12 or later. Run these commands in the repository root. This checkout needs tools with `chatSummary:1` support. Until both workflows pin a reviewed revision with that capability, use a compatible local checkout in `.aides-tools` and skip the first two commands.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Run these commands from the repository root.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
