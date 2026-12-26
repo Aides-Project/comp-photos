@@ -2,14 +2,61 @@
   "schemaVersion": 1,
   "id": "photos",
   "name": "Photos",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minAidesVersion": "0.8.3",
-  "description": "Choose a photo on a Mac, browse one album by date, classify a selection locally or save a JPEG copy.",
+  "description": "Choose a still on a Mac or browse a selected Immich album, manage membership and save a new JPEG copy.",
   "license": "MIT",
   "connectors": [
-    { "id": "photos", "name": "Mac Photos", "entry": "connector/photos.json" }
+    {
+      "id": "photos",
+      "name": "Mac Photos",
+      "entry": "connector/photos.json"
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "entry": "connector/immich.json"
+    }
   ],
   "views": [
-    { "id": "photos", "name": "Photos", "entry": "views/photos.json", "requires": ["connector:photos"] }
+    {
+      "id": "photos",
+      "name": "Photos",
+      "entry": "views/photos.json",
+      "requires": [
+        "connector:photos"
+      ]
+    },
+    {
+      "id": "immich",
+      "name": "Immich album",
+      "entry": "views/immich.json",
+      "requires": [
+        "connector:immich"
+      ]
+    },
+    {
+      "id": "transfer",
+      "name": "Immich copies",
+      "entry": "views/transfer.json",
+      "requires": [
+        "connector:immich"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "find",
+      "name": "Find photos by date",
+      "entry": "skills/find/SKILL.md",
+      "requires": [
+        "connector:immich"
+      ],
+      "aliases": [
+        "按日期找照片",
+        "查看相册日期",
+        "Find Immich photos"
+      ]
+    }
   ]
 }

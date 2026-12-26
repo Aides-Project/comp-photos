@@ -1,0 +1,934 @@
+{
+  "connections": [
+    {
+      "id": "immich",
+      "origin": "https://immich.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "album",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "browse",
+      "name": "Browse album",
+      "aliases": [
+        "浏览相册"
+      ],
+      "description": "Only timeline images from this album. Optional inclusive UTC dates and one tag UUID.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 36
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "album": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10001
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 3072
+                },
+                "date": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "online": {
+                  "type": "boolean"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "addable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "version",
+                "date",
+                "online",
+                "editable",
+                "addable"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "resource",
+          "album",
+          "destination",
+          "editable",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "metadata",
+      "name": "Find photo dates",
+      "aliases": [
+        "查找拍摄日期"
+      ],
+      "description": "Return up to twelve UTC days on one page of a selected private album. Local model only. Dates are inclusive. A next page of zero ends the search.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "next": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10001
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "View thumbnail",
+      "aliases": [
+        "查看缩略图"
+      ],
+      "description": "Request a small preview for the current native selection only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3072
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "staged"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "size",
+          "mediaType",
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create private album",
+      "aliases": [
+        "创建私人相册"
+      ],
+      "description": "Create one empty album under the selected account. Authorize it separately.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          }
+        },
+        "required": [
+          "resource",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "album": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "albumID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "album",
+          "albumID",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "add",
+      "name": "Add to destination",
+      "aliases": [
+        "加入目标相册"
+      ],
+      "description": "Keep this membership and add the selected photo to the approved private album.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3072
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "album": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "album",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "remove",
+      "name": "Remove from album",
+      "aliases": [
+        "移出相册"
+      ],
+      "description": "Remove only this membership and keep the photo in the library.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3072
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "album": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "album",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "download",
+      "name": "Save a JPEG copy",
+      "aliases": [
+        "另存 JPEG 副本"
+      ],
+      "description": "Read one original and save a metadata-free JPEG under a new name.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3072
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "name",
+          "directory"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "upload",
+      "name": "Upload a JPEG copy",
+      "aliases": [
+        "上传 JPEG 副本"
+      ],
+      "description": "Upload a re-encoded JPEG to this account’s timeline. Keep the source file unchanged.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 110,
+            "format": "resource"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "handle",
+          "name",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "created": {
+            "type": "boolean"
+          },
+          "duplicate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "created",
+          "duplicate"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "connection": "immich",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "immich"
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": "List selected local files",
+      "aliases": [
+        "列出所选本机文件"
+      ],
+      "description": "Use only this binding’s approved source and output.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged",
+                    "directory"
+                  ]
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      }
+    },
+    {
+      "id": "read",
+      "name": "Check selected file and SHA-256",
+      "aliases": [
+        "核对文件和 SHA-256"
+      ],
+      "description": "Confirm the host file handle, name and digest before uploading.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external",
+              "managed",
+              "staged",
+              "directory"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "size",
+          "mediaType",
+          "kind",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "album"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "read"
+      }
+    }
+  ]
+}

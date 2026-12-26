@@ -1,0 +1,317 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.transfer.name",
+  "accessibility": "@l10n:view.transfer.name",
+  "emptyState": "@l10n:hint.empty",
+  "errorState": "@l10n:hint.error",
+  "state": {
+    "from": "",
+    "to": "",
+    "tag": "",
+    "page": 1,
+    "localOffset": 0,
+    "name": ""
+  },
+  "dataSources": [
+    {
+      "id": "browse",
+      "name": "@l10n:op.browse",
+      "operation": "browse",
+      "input": {
+        "from": "$state.from",
+        "to": "$state.to",
+        "tag": "$state.tag",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "list",
+      "name": "@l10n:op.list",
+      "operation": "list",
+      "input": {
+        "offset": "$state.localOffset",
+        "limit": 50
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "download",
+      "name": "@l10n:op.download",
+      "operation": "download",
+      "input": {
+        "resource": "$data.browse.resource",
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$state.name",
+        "directory": "$data.list.directory"
+      }
+    },
+    {
+      "id": "read",
+      "name": "@l10n:op.read",
+      "operation": "read",
+      "input": {
+        "handle": "$row.handle"
+      }
+    },
+    {
+      "id": "upload",
+      "name": "@l10n:op.upload",
+      "operation": "upload",
+      "input": {
+        "resource": "$data.browse.resource",
+        "handle": "$result.handle",
+        "name": "$result.name",
+        "digest": "$result.digest"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.immich.name"
+    },
+    {
+      "type": "navigation",
+      "target": "immich",
+      "title": "@l10n:view.immich.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint.bind"
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.resource",
+      "fields": [
+        "resource"
+      ],
+      "columns": {
+        "resource": {
+          "label": "@l10n:field.resource"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.album",
+      "fields": [
+        "album"
+      ],
+      "columns": {
+        "album": {
+          "label": "@l10n:field.album"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.destination",
+      "fields": [
+        "destination"
+      ],
+      "columns": {
+        "destination": {
+          "label": "@l10n:field.destination"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.editable",
+      "fields": [
+        "editable"
+      ],
+      "columns": {
+        "editable": {
+          "label": "@l10n:field.editable"
+        }
+      }
+    },
+    {
+      "type": "search",
+      "id": "from",
+      "title": "@l10n:field.from"
+    },
+    {
+      "type": "search",
+      "id": "to",
+      "title": "@l10n:field.to"
+    },
+    {
+      "type": "search",
+      "id": "tag",
+      "title": "@l10n:field.tag"
+    },
+    {
+      "type": "number",
+      "id": "page",
+      "title": "@l10n:field.page",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.next",
+      "fields": [
+        "next"
+      ],
+      "columns": {
+        "next": {
+          "label": "@l10n:field.next"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint.save"
+    },
+    {
+      "type": "list",
+      "source": "browse",
+      "title": "@l10n:op.browse",
+      "fields": [
+        "date",
+        "online",
+        "editable",
+        "addable"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "online": {
+          "label": "@l10n:field.online"
+        },
+        "editable": {
+          "label": "@l10n:field.editable"
+        },
+        "addable": {
+          "label": "@l10n:field.addable"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "name",
+          "title": "@l10n:field.name",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "download",
+          "title": "@l10n:op.download"
+        },
+        {
+          "type": "result",
+          "action": "download",
+          "fields": [
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "digest": {
+              "label": "@l10n:field.digest"
+            }
+          },
+          "itemsKey": "items"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint.upload"
+    },
+    {
+      "type": "number",
+      "id": "localOffset",
+      "title": "@l10n:field.localOffset",
+      "integer": true,
+      "required": true
+    },
+    {
+      "type": "list",
+      "source": "list",
+      "title": "@l10n:op.list",
+      "fields": [
+        "name",
+        "size",
+        "mediaType"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "size": {
+          "label": "@l10n:field.size"
+        },
+        "mediaType": {
+          "label": "@l10n:field.mediaType"
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "action": "read",
+          "title": "@l10n:op.read"
+        },
+        {
+          "type": "result",
+          "action": "read",
+          "fields": [
+            "name",
+            "size",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "size": {
+              "label": "@l10n:field.size"
+            },
+            "digest": {
+              "label": "@l10n:field.digest"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "upload",
+          "title": "@l10n:op.upload"
+        },
+        {
+          "type": "result",
+          "action": "upload",
+          "fields": [
+            "created",
+            "duplicate"
+          ],
+          "columns": {
+            "created": {
+              "label": "@l10n:field.created"
+            },
+            "duplicate": {
+              "label": "@l10n:field.duplicate"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
