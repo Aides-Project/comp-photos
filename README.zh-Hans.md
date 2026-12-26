@@ -77,10 +77,10 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本和经过复核、支持 ecosystemServices 2 的本地 components 工具。公开工作流仍固定在上个版本，发版前单独更新并复验。
+使用 Node.js 24.12 或更高版本和[工作流固定的工具提交](.github/workflows/check.yml)，将 `AIDES_COMPONENT_CLI` 指向其中支持 ecosystemServices 2 的 `cli/index.mts` 绝对路径。
 
 ~~~sh
-export AIDES_COMPONENT_CLI="$PWD/../components/cli/index.mts"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?请设置工作流 CLI 的绝对路径}"
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales

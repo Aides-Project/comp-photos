@@ -1,6 +1,6 @@
 # Developing Photos
 
-1. Read README.md, CHANGELOG.md, component/component.json and the active entries. Follow the pinned tools' Apple host contract, schemas and SDK. Keep both reusable workflows on the same reviewed full revision.
+1. Read README.md, CHANGELOG.md, component/component.json and the active entries. Follow the pinned tools' Apple host contract, schemas and SDK. Keep all four references in check.yml, release.yml and showcase.yml on the same reviewed full revision.
 2. Only the View may invoke Apple operations. Match apple.photos routes and effects exactly. Require independent host approvals and versioned references. Never add raw paths, asset identifiers, original metadata, external model calls or automatic reads. Never reuse a grant for another package.
 3. Work with synthetic fixtures only. Keep development files and test images outside component/. Update the version and changelog for each release. Run all README checks and review inspect output and the verified archive.
 4. Test on an isolated host with an authorized test library. Cover cancelled selection, add-only import, offline and oversized images, expired references, changed permissions, separate destinations and interrupted writes. Stop on an uncertain receipt. Preserve independent copies after revocation.
