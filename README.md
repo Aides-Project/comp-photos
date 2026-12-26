@@ -77,10 +77,10 @@ Library changes may sync through iCloud. Local verification cannot confirm cloud
 
 ## Development
 
-Use Node.js 24.12 or later with a reviewed local components checkout supporting ecosystemServices 2. The public workflows retain the previous pin pending a reviewed tools release.
+Use Node.js 24.12 or later with the [pinned components checkout](.github/workflows/check.yml) supporting ecosystemServices 2. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
-export AIDES_COMPONENT_CLI="$PWD/../components/cli/index.mts"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to the workflow CLI}"
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
