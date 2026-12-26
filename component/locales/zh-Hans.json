@@ -16,7 +16,7 @@
   "ui.photos.addtoalbum": "添加到另一相簿",
   "ui.photos.removefromalbum": "从此相簿移除",
   "ui.photos.export": "保存 JPEG 副本",
-  "ui.photos.pickHint": "在所选 Mac 上选择一张静态图片。“照片”可能会从 iCloud 下载图片。重新选择会替换当前选择。",
+  "ui.photos.pickHint": "在所选 Mac 上选择一张静态图片，无须授权访问图库。所选图片不会传入聊天。“照片”可能会从 iCloud 下载图片。重新选择会替换当前选择。",
   "ui.photos.albumHint": "仅浏览所选相簿，含起止日期，每页最多显示 20 张照片。",
   "ui.photos.classifyHint": "Apple Vision 在所选 Mac 上识别图片。建议的标签可能不准确。",
   "ui.photos.importHint": "新增一张不含原始元数据的 JPEG 图片。图片可能缩小，可能与已有照片重复，也可能通过 iCloud 同步。",

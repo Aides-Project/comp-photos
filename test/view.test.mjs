@@ -37,6 +37,38 @@ test('Only explicit actions map to the native panel and its transient selection'
   assert.doesNotMatch(JSON.stringify(page.layout), /"(?:preview|labels|id|version)"(?=,|\])/)
 })
 
+test('Chat only opens the localized View and never grants picker, album or preview access', t => {
+  const {dir,run} = project(t,runtime)
+  const file = join(dir,'component/views/photos.json')
+  assert.deepEqual(page.chat, [{mode:'entry'}])
+  for (const dict of [en,zh]) {
+    for (const key of [page.title, page.emptyState, page.errorState, page.accessibility]) {
+      assert.ok(dict[key.replace(/^@l10n:/,'')]?.trim())
+    }
+    assert.match(dict['ui.photos.pickHint'], /chat|聊天/)
+    assert.notEqual(dict['ui.photos.pick'], dict['ui.photos.list'])
+  }
+  const projectResult = (operation,field,mode) =>
+    ({mode, connector:'photos', operation, layout:'text', fields:[field]})
+  for (const chat of [
+    [{mode:'entry', action:'pick'}],
+    [{mode:'entry', fields:['preview']}],
+    [{mode:'entry'},projectResult('list','items.date','summary')],
+    [projectResult('pick','id','summary')],
+    [projectResult('list','items.date','temporary')],
+    [projectResult('get','preview','temporary')]
+  ]) {
+    writeFileSync(file, JSON.stringify({...page,chat}))
+    assert.match(run(['package'],1).field, /^views\/photos\.json#\/chat\/0/)
+  }
+  writeFileSync(file, JSON.stringify(page))
+  writeFileSync(join(dir,'component/component.json'), JSON.stringify({...manifest,minAidesVersion:'0.8.2'}))
+  assert.equal(run(['validate'],1).code, 'version')
+  const {chat,...legacy} = page
+  writeFileSync(file, JSON.stringify(legacy))
+  assert.deepEqual(run(['inspect']).hostRequirements, {apple:1})
+})
+
 test('The issued selection, date and destination fields satisfy all ten host inputs', t => {
   const {dir,run} = project(t, runtime)
   const accepted = fixtures.filter(c => c.expect === 'accept')
@@ -58,8 +90,9 @@ test('The verified archive contains only the View, connector, translations and m
   const {run} = project(t,runtime)
   const info = run(['inspect'])
   assert.equal(info.manifest.id, 'photos')
-  assert.equal(info.manifest.minAidesVersion, '0.8.1')
-  assert.deepEqual(info.hostRequirements, {apple:1})
+  assert.equal(info.manifest.minAidesVersion, '0.8.3')
+  assert.deepEqual(info.chatPages, ['views/photos.json'])
+  assert.deepEqual(info.hostRequirements, {apple:1, chatSummary:1})
   assert.deepEqual(run(['validate']).files.sort(), [
     'component.json','connector/photos.json','locales/en.json','locales/zh-Hans.json','views/photos.json'
   ])

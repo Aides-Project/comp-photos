@@ -1,5 +1,6 @@
 {
   "presentationVersion": 4,
+  "chat": [{"mode": "entry"}],
   "title": "@l10n:view.photos.name",
   "accessibility": "@l10n:ui.photos.accessibility",
   "emptyState": "@l10n:ui.photos.empty",

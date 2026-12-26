@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+## 1.1.0
+
+### Added
+
+- Open Photos from an Area chat. Choose a single image in the View without granting library access. Thumbnails and selections stay out of chat.
+
+### Changed
+
+- Requires Aides 0.8.3 or later. Album browsing still requires separate permission.
+
 ## 1.0.0
 
 ### Added

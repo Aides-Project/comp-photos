@@ -16,7 +16,7 @@
   "ui.photos.addtoalbum": "Add to another album",
   "ui.photos.removefromalbum": "Remove from this album",
   "ui.photos.export": "Save JPEG copy",
-  "ui.photos.pickHint": "Choose one still on the selected Mac. Photos may download it from iCloud. Choosing another image replaces your selection.",
+  "ui.photos.pickHint": "Choose one still on the selected Mac without granting library access. Your selection stays out of chat. Photos may download it from iCloud. Choosing another image replaces your selection.",
   "ui.photos.albumHint": "Browse only the selected album. Both dates are included. Each page shows up to 20 photos.",
   "ui.photos.classifyHint": "Apple Vision suggests labels on the selected Mac. They can be inaccurate.",
   "ui.photos.importHint": "Add a new JPEG without the original metadata. It may be resized, duplicate an existing photo and sync via iCloud.",

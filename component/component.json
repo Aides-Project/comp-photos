@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "photos",
   "name": "Photos",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.1",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.3",
   "description": "Choose a photo on a Mac, browse one album by date, classify a selection locally or save a JPEG copy.",
   "license": "MIT",
   "connectors": [
