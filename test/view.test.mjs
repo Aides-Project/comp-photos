@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import manifest from '../component/component.json' with {type:'json'}
 import page from '../component/views/photos.json' with {type:'json'}
@@ -25,7 +25,7 @@ const actions = {
 }
 
 test('Only explicit actions map to the native panel and its transient selection', () => {
-  assert.deepEqual(manifest.views, [{id:'photos',name:'Photos',entry:'views/photos.json',requires:['connector:photos']}])
+  assert.deepEqual(manifest.views.slice(0,1), [{id:'photos',name:'Photos',entry:'views/photos.json',requires:['connector:photos']}])
   assert.equal(page.presentationVersion, 4)
   assert.deepEqual(page.dataSources, [])
   assert.equal(page.configuration, undefined)
@@ -64,6 +64,12 @@ test('Chat only opens the localized View and never grants picker, album or previ
   writeFileSync(file, JSON.stringify(page))
   writeFileSync(join(dir,'component/component.json'), JSON.stringify({...manifest,minAidesVersion:'0.8.2'}))
   assert.equal(run(['validate'],1).code, 'version')
+  // Reconstruct the old Apple-only deployment, including its original authorization graph.
+  const mac = {...manifest, minAidesVersion:'0.8.2',connectors:manifest.connectors.slice(0,1),views:manifest.views.slice(0,1)}
+  delete mac.skills
+  writeFileSync(join(dir,'component/component.json'), JSON.stringify(mac))
+  for (const path of ['connector/immich.json','views/immich.json','views/transfer.json','skills/find/SKILL.md'])
+    unlinkSync(join(dir,'component',path))
   const {chat,...legacy} = page
   writeFileSync(file, JSON.stringify(legacy))
   assert.deepEqual(run(['inspect']).hostRequirements, {apple:1})
@@ -86,15 +92,16 @@ test('The issued selection, date and destination fields satisfy all ten host inp
   assert.equal(run(['test','component','cases.json']).cases, 10)
 })
 
-test('The verified archive contains only the View, connector, translations and manifest', t => {
+test('The verified archive contains only audited pages, connectors, Skill, translations and manifest', t => {
   const {run} = project(t,runtime)
   const info = run(['inspect'])
   assert.equal(info.manifest.id, 'photos')
   assert.equal(info.manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(info.chatPages, ['views/photos.json'])
-  assert.deepEqual(info.hostRequirements, {apple:1, chatSummary:1})
+  assert.deepEqual(info.hostRequirements, {apple:1, chatSummary:1, file:1, service:1, ecosystemServices:2})
   assert.deepEqual(run(['validate']).files.sort(), [
-    'component.json','connector/photos.json','locales/en.json','locales/zh-Hans.json','views/photos.json'
+    'component.json','connector/immich.json','connector/photos.json','locales/en.json','locales/zh-Hans.json',
+    'skills/find/SKILL.md','views/immich.json','views/photos.json','views/transfer.json'
   ])
   const pkg = run(['package'])
   const path = join('dist',pkg.filename)

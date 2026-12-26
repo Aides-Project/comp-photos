@@ -1,0 +1,311 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.immich.name",
+  "accessibility": "@l10n:view.immich.name",
+  "emptyState": "@l10n:hint.empty",
+  "errorState": "@l10n:hint.error",
+  "state": {
+    "from": "",
+    "to": "",
+    "tag": "",
+    "page": 1,
+    "albumName": ""
+  },
+  "dataSources": [
+    {
+      "id": "browse",
+      "name": "@l10n:op.browse",
+      "operation": "browse",
+      "input": {
+        "from": "$state.from",
+        "to": "$state.to",
+        "tag": "$state.tag",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "preview",
+      "name": "@l10n:op.preview",
+      "operation": "preview",
+      "input": {
+        "resource": "$data.browse.resource",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "add",
+      "name": "@l10n:op.add",
+      "operation": "add",
+      "input": {
+        "resource": "$data.browse.resource",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "remove",
+      "name": "@l10n:op.remove",
+      "operation": "remove",
+      "input": {
+        "resource": "$data.browse.resource",
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "create",
+      "name": "@l10n:op.create",
+      "operation": "create",
+      "input": {
+        "resource": "$data.browse.resource",
+        "name": "$state.albumName"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.immich.name"
+    },
+    {
+      "type": "navigation",
+      "target": "transfer",
+      "title": "@l10n:view.transfer.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint.bind"
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.resource",
+      "fields": [
+        "resource"
+      ],
+      "columns": {
+        "resource": {
+          "label": "@l10n:field.resource"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.album",
+      "fields": [
+        "album"
+      ],
+      "columns": {
+        "album": {
+          "label": "@l10n:field.album"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.destination",
+      "fields": [
+        "destination"
+      ],
+      "columns": {
+        "destination": {
+          "label": "@l10n:field.destination"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.editable",
+      "fields": [
+        "editable"
+      ],
+      "columns": {
+        "editable": {
+          "label": "@l10n:field.editable"
+        }
+      }
+    },
+    {
+      "type": "search",
+      "id": "from",
+      "title": "@l10n:field.from"
+    },
+    {
+      "type": "search",
+      "id": "to",
+      "title": "@l10n:field.to"
+    },
+    {
+      "type": "search",
+      "id": "tag",
+      "title": "@l10n:field.tag"
+    },
+    {
+      "type": "number",
+      "id": "page",
+      "title": "@l10n:field.page",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "text",
+      "source": "browse",
+      "title": "@l10n:field.next",
+      "fields": [
+        "next"
+      ],
+      "columns": {
+        "next": {
+          "label": "@l10n:field.next"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint.changes"
+    },
+    {
+      "type": "list",
+      "source": "browse",
+      "title": "@l10n:op.browse",
+      "fields": [
+        "date",
+        "online",
+        "editable",
+        "addable"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:field.date",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "online": {
+          "label": "@l10n:field.online"
+        },
+        "editable": {
+          "label": "@l10n:field.editable"
+        },
+        "addable": {
+          "label": "@l10n:field.addable"
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "action": "preview",
+          "title": "@l10n:op.preview"
+        },
+        {
+          "type": "result",
+          "action": "preview",
+          "fields": [
+            "name",
+            "size",
+            "mediaType"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "size": {
+              "label": "@l10n:field.size"
+            },
+            "mediaType": {
+              "label": "@l10n:field.mediaType"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "add",
+          "title": "@l10n:op.add"
+        },
+        {
+          "type": "result",
+          "action": "add",
+          "fields": [
+            "album",
+            "verified"
+          ],
+          "columns": {
+            "album": {
+              "label": "@l10n:field.album"
+            },
+            "verified": {
+              "label": "@l10n:field.verified"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "remove",
+          "title": "@l10n:op.remove"
+        },
+        {
+          "type": "result",
+          "action": "remove",
+          "fields": [
+            "album",
+            "verified"
+          ],
+          "columns": {
+            "album": {
+              "label": "@l10n:field.album"
+            },
+            "verified": {
+              "label": "@l10n:field.verified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:op.create",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:hint.create"
+        },
+        {
+          "type": "input",
+          "id": "albumName",
+          "title": "@l10n:field.albumName",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:op.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "fields": [
+            "album",
+            "albumID",
+            "verified"
+          ],
+          "columns": {
+            "album": {
+              "label": "@l10n:field.album"
+            },
+            "albumID": {
+              "label": "@l10n:field.albumID"
+            },
+            "verified": {
+              "label": "@l10n:field.verified"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 1.2.0
+
+### Added
+
+- Connect an optional self-hosted Immich account and browse one authorized album by date and tag. View a thumbnail on demand, manage private album membership and transfer new JPEG copies.
+- Allow a separately approved local model to check dates in a private album.
+
+### Changed
+
+- Requires Aides 0.8.3 with ecosystemServices 2. Existing Mac Photos actions remain View-only.
+
 ## 1.1.0
 
 ### Added
