@@ -95,6 +95,6 @@
   "hint.bind": "Use Area Settings to connect another source or change albums. Check the account and IDs before continuing. For the Mac picker, open Photos.",
   "hint.changes": "Shared albums are read-only. Only private albums support changes. Adding keeps both memberships. Removing keeps the original. The server rechecks the current version, but concurrent edits remain possible.",
   "hint.create": "The new album starts empty. Authorize its ID separately.",
-  "hint.save": "Choose an output folder in Area Settings and enter a new .jpg filename. The server reads only your selected original, up to 16 MiB, then saves a resized JPEG without its original metadata.",
+  "hint.save": "Allow display and storage, choose an output folder in Area Settings and enter a new .jpg filename. The server reads only your selected original, up to 16 MiB, then saves a resized JPEG without its original metadata.",
   "hint.upload": "Review a selected file first. Upload sends a new JPEG to the account timeline, outside the album. The library may recognize a duplicate. The original stays unchanged."
 }
