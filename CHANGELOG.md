@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Mac Photos and Immich now use the `connectors/` directory. This package requires Aides 0.8.6 or later. Permissions stay the same.
+
 ## 1.2.0
 
 ### Added

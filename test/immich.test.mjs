@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {readFileSync} from 'node:fs'
-import connector from '../component/connector/immich.json' with {type:'json'}
+import connector from '../component/connectors/immich.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
 import album from '../component/views/immich.json' with {type:'json'}
 import copies from '../component/views/transfer.json' with {type:'json'}

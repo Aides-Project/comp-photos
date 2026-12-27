@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import connector from '../component/connector/photos.json' with {type:'json'}
+import connector from '../component/connectors/photos.json' with {type:'json'}
 import fixtures from './fixtures/contracts.json' with {type:'json'}
-import { cli, project } from './tools.mjs'
+import { cli, legacyManifest, project } from './tools.mjs'
 
 const runtime = new URL('../component/', import.meta.url)
 const operations = Object.fromEntries(connector.operations.map(op => [op.id, op]))
@@ -55,7 +55,7 @@ test('Metadata stays minimal and only explicit reads can return a preview or loc
 
 test('Reject old hosts, caller expansion, device overrides, altered effects and open inputs', t => {
   const {dir, run} = project(t, runtime)
-  const path = join(dir, 'component/connector/photos.json')
+  const path = join(dir, 'component/connectors/photos.json')
   for (const change of [
     ops => ops.list.availability.push('agent'),
     ops => ops.get.availability.push('automation'),
@@ -68,10 +68,13 @@ test('Reject old hosts, caller expansion, device overrides, altered effects and 
     const copy = structuredClone(connector)
     change(Object.fromEntries(copy.operations.map(op => [op.id, op])))
     writeFileSync(path, JSON.stringify(copy))
-    assert.match(run(['package'], 1).field, /^connector\/photos.json#\/operations\//)
+    assert.match(run(['package'], 1).field, /^connectors\/photos.json#\/operations\//)
   }
   writeFileSync(path, JSON.stringify(connector))
   const manifest = join(dir,'component/component.json')
-  writeFileSync(manifest, JSON.stringify({...JSON.parse(readFileSync(manifest)), minAidesVersion:'0.8.0'}))
+  const current = JSON.parse(readFileSync(manifest))
+  writeFileSync(manifest, JSON.stringify({...current, minAidesVersion:'0.8.5'}))
   assert.equal(run(['package'], 1).code, 'version')
+  writeFileSync(manifest, JSON.stringify(legacyManifest(dir, current, '0.8.0')))
+  assert.equal(run(['inspect'], 1).code, 'version')
 })

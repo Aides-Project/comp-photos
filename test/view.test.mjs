@@ -7,7 +7,7 @@ import page from '../component/views/photos.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import fixtures from './fixtures/contracts.json' with {type:'json'}
-import { project } from './tools.mjs'
+import { legacyManifest, project } from './tools.mjs'
 
 const runtime = new URL('../component/', import.meta.url)
 const ref = {id:'$state.id', version:'$state.version'}
@@ -62,13 +62,14 @@ test('Chat only opens the localized View and never grants picker, album or previ
     assert.match(run(['package'],1).field, /^views\/photos\.json#\/chat\/0/)
   }
   writeFileSync(file, JSON.stringify(page))
-  writeFileSync(join(dir,'component/component.json'), JSON.stringify({...manifest,minAidesVersion:'0.8.2'}))
+  const previous = legacyManifest(dir, manifest, '0.8.2')
+  writeFileSync(join(dir,'component/component.json'), JSON.stringify(previous))
   assert.equal(run(['validate'],1).code, 'version')
   // Reconstruct the old Apple-only deployment, including its original authorization graph.
-  const mac = {...manifest, minAidesVersion:'0.8.2',connectors:manifest.connectors.slice(0,1),views:manifest.views.slice(0,1)}
+  const mac = {...previous, connectors:previous.connectors.slice(0,1), views:previous.views.slice(0,1)}
   delete mac.skills
   writeFileSync(join(dir,'component/component.json'), JSON.stringify(mac))
-  for (const path of ['connector/immich.json','views/immich.json','views/transfer.json','skills/find/SKILL.md'])
+  for (const path of [previous.connectors[1].entry,'views/immich.json','views/transfer.json','skills/find/SKILL.md'])
     unlinkSync(join(dir,'component',path))
   const {chat,...legacy} = page
   writeFileSync(file, JSON.stringify(legacy))
@@ -96,11 +97,11 @@ test('The verified archive contains only audited pages, connectors, Skill, trans
   const {run} = project(t,runtime)
   const info = run(['inspect'])
   assert.equal(info.manifest.id, 'photos')
-  assert.equal(info.manifest.minAidesVersion, '0.8.3')
+  assert.equal(info.manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(info.chatPages, ['views/photos.json'])
   assert.deepEqual(info.hostRequirements, {apple:1, chatSummary:1, file:1, service:1, ecosystemServices:2})
   assert.deepEqual(run(['validate']).files.sort(), [
-    'component.json','connector/immich.json','connector/photos.json','locales/en.json','locales/zh-Hans.json',
+    'component.json','connectors/immich.json','connectors/photos.json','locales/en.json','locales/zh-Hans.json',
     'skills/find/SKILL.md','views/immich.json','views/photos.json','views/transfer.json'
   ])
   const pkg = run(['package'])

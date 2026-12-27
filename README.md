@@ -51,7 +51,7 @@ For “Which days in February 2026 have photos?”, explicitly select the privat
 
 ## Requirements
 
-Use Aides 0.8.3 or later with Apple host v1 on both client and server. You need access to the selected Mac for system prompts. Local files must already be on that Mac. The Photos picker may need an internet connection to download a photo from iCloud. The Keynote example also requires Keynote and the Presentations component.
+Use Aides 0.8.6 or later with Apple host v1 on both client and server. You need access to the selected Mac for system prompts. Local files must already be on that Mac. The Photos picker may need an internet connection to download a photo from iCloud. The Keynote example also requires Keynote and the Presentations component.
 
 The candidate also requires ecosystemServices 2 and file/service v1. Immich must be a [compatible server](https://api.immich.app/) in the 2.x series from 2.6 or the 3.x series, with a trusted certificate. Unsupported versions, redirects and expired keys stop access. Hosting, network and storage costs depend on your provider. No hosted account is included. There is no automatic import or offline mirror.
 
@@ -77,7 +77,7 @@ Library changes may sync through iCloud. Local verification cannot confirm cloud
 
 ## Development
 
-Use Node.js 24.12 or later with the [pinned components checkout](.github/workflows/check.yml) supporting ecosystemServices 2. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
+Use Node.js 24.12 or later and a components checkout supporting both ecosystemServices 2 and the `connectors/` directory. Before publishing, verify that the [pinned tools](.github/workflows/check.yml) support both. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout.
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?Set the absolute path to the workflow CLI}"

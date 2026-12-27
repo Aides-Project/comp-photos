@@ -1,11 +1,18 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, rmSync } from 'node:fs'
+import { cpSync, mkdtempSync, renameSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const cli = process.env.AIDES_COMPONENT_CLI ?? fileURLToPath(new URL('../.aides-tools/cli/index.mts', import.meta.url))
+
+// Only in a disposable copy, so old feature gates still run before the new directory version check.
+export function legacyManifest(dir, manifest, minAidesVersion) {
+  renameSync(join(dir, 'component/connectors'), join(dir, 'component/connector'))
+  const connectors = manifest.connectors.map(item => ({...item, entry:['connector', item.id + '.json'].join('/')}))
+  return {...manifest, minAidesVersion, connectors}
+}
 
 export function project(t, runtime) {
   const dir = mkdtempSync(join(tmpdir(), 'photos-'))

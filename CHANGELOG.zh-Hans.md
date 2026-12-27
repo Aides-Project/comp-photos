@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 变更
+
+- Mac 照片与 Immich 的连接器移至 `connectors/` 目录。此包需要 Aides 0.8.6 或更高版本，权限保持不变。
+
 ## 1.2.0
 
 ### 新增

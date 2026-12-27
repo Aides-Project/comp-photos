@@ -51,7 +51,7 @@
 
 ## 使用要求 {#requirements}
 
-需要 Aides 0.8.3 或更高版本，客户端和工作区服务器都需支持 Apple 宿主能力 v1。你需要能在所选 Mac 上处理系统提示。本地文件须已保存在该 Mac 上。从“照片”中选择图片时，可能需要联网从 iCloud 下载。Keynote 示例还需要 Keynote 和“演示文稿”组件。
+需要 Aides 0.8.6 或更高版本，客户端和工作区服务器都需支持 Apple 宿主能力 v1。你需要能在所选 Mac 上处理系统提示。本地文件须已保存在该 Mac 上。从“照片”中选择图片时，可能需要联网从 iCloud 下载。Keynote 示例还需要 Keynote 和“演示文稿”组件。
 
 此候选版还要求 ecosystemServices 2、file 和 service v1。需要证书可信的 [Immich 服务](https://api.immich.app/)，支持 2.6 起的 2.x 或 3.x。版本不兼容、重定向和密钥失效均会中止访问。主机、流量和存储费用由服务商决定，不附带托管账户，不自动导入或建立离线镜像。
 
@@ -77,7 +77,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本和[工作流固定的工具提交](.github/workflows/check.yml)，将 `AIDES_COMPONENT_CLI` 指向其中支持 ecosystemServices 2 的 `cli/index.mts` 绝对路径。
+使用 Node.js 24.12 或更高版本和同时支持 ecosystemServices 2 与 `connectors/` 目录的组件工具，将 `AIDES_COMPONENT_CLI` 指向其中的 `cli/index.mts` 绝对路径。发布前请确认[工作流固定的工具提交](.github/workflows/check.yml)支持这两项要求。
 
 ~~~sh
 export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:?请设置工作流 CLI 的绝对路径}"
